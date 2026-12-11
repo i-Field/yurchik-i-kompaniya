@@ -24,16 +24,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @keyframes sheen{to{background-position:200% 0}}
 .ring{-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .frame{position:fixed;inset:calc(6px + env(safe-area-inset-top,0px)) 6px calc(6px + env(safe-area-inset-bottom,0px));pointer-events:none;z-index:50;border-radius:18px;padding:2px;background:var(--rb);animation:spin 6s linear infinite}
-.frame.glow{filter:blur(8px);opacity:.6;padding:2px;animation:spin 6s linear infinite,pulse 3s ease-in-out infinite}
+.frame.glow{background:none;padding:0;animation:none;-webkit-mask:none;mask:none;box-shadow:0 0 18px #ff2e9377,inset 0 0 22px #27f0ff33}
 #bar{position:fixed;left:14px;right:14px;top:calc(env(safe-area-inset-top,0px) + 2px);height:3px;z-index:70;background:linear-gradient(90deg,var(--pink),var(--orange),#ffe14d,#3dff9e,var(--cyan));transform-origin:left;transform:scaleX(0);box-shadow:0 0 12px var(--cyan);border-radius:3px}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 28px;background:#12091fcc;backdrop-filter:blur(12px)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 28px;background:#12091ff2}
 nav b{font:800 14px var(--d);letter-spacing:.08em;background:linear-gradient(90deg,var(--pink),var(--orange),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
 nav div{display:flex;gap:18px}
 nav a{color:var(--mute);text-decoration:none;font-weight:600;font-size:14px}
 nav a:hover{color:var(--cyan);text-shadow:0 0 12px var(--cyan)}
 section{padding:80px 28px;max-width:1080px;margin:0 auto}
 h1,h2,h3{font-family:var(--d);margin:0;line-height:1.05}
-.hero{position:relative;min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;max-width:none;padding-top:50px}
+.hero{position:relative;min-height:88vh;min-height:88svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;max-width:none;padding-top:50px}
 .sun{position:absolute;top:6%;left:50%;width:min(60vw,440px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:linear-gradient(#ffe14d,#ff9a3c 45%,#ff2e93 80%);box-shadow:0 0 90px #ff2e93aa,0 0 200px #ff9a3c66;-webkit-mask:repeating-linear-gradient(#000 0 70%,#0000 70% 76%);mask:repeating-linear-gradient(#000 0 70%,#0000 70% 76%);opacity:.9}
 .grid{position:absolute;left:-50%;right:-50%;bottom:0;height:42%;transform:perspective(380px) rotateX(62deg);transform-origin:bottom;background:linear-gradient(#27f0ff55 2px,transparent 2px) 0 0/100% 48px,linear-gradient(90deg,#ff2e9366 2px,transparent 2px) 0 0/64px 100%;-webkit-mask:linear-gradient(transparent,#000);mask:linear-gradient(transparent,#000)}
 .hero>*:not(.sun):not(.grid){position:relative;z-index:2}
@@ -49,9 +49,9 @@ h1{font-weight:800;font-size:clamp(40px,10.5vw,118px);text-transform:uppercase;b
 .scroll{margin-top:40px;font-size:13px;color:var(--mute);animation:pulse 2s infinite}
 /* banner grows like on apple.com */
 .banner{--p:0;max-width:1180px;margin:0 auto;padding:0 20px}
-.fx{position:relative;border-radius:24px;isolation:isolate}
+.fx{position:relative;border-radius:24px;isolation:isolate;box-shadow:0 0 26px #ff2e9340,0 0 60px #27f0ff22}
 .fx::before,.fx::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:var(--rb);animation:spin 5s linear infinite;z-index:3;pointer-events:none;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-.fx::after{filter:blur(12px);opacity:.8;padding:4px;z-index:-1}
+.fx::after{display:none}
 .banner .fx{transform:scale(calc(.82 + .18*var(--p)));opacity:calc(.35 + .65*var(--p));cursor:zoom-in}
 .pi{border-radius:inherit;overflow:hidden;position:relative;background:#000}
 .pi img{display:block;width:100%;height:100%;object-fit:cover}
@@ -69,7 +69,7 @@ h2 em{font-style:normal;background:var(--rb);animation:spin 5s linear infinite;-
 .stats p{margin:0;color:var(--mute)}
 /* stacking cards */
 .stack{padding:0 16px 14vh}
-.panel{--s:1;--rx:0deg;--ry:0deg;--g:0;position:sticky;top:calc(env(safe-area-inset-top,0px) + 74px + var(--i)*12px);width:min(100%,600px);height:min(74vh,720px);margin:0 auto 24vh;
+.panel{--s:1;--rx:0deg;--ry:0deg;--g:0;position:sticky;top:calc(env(safe-area-inset-top,0px) + 74px + var(--i)*12px);width:min(100%,600px);height:min(74vh,720px);height:min(74svh,720px);margin:0 auto 24vh;
 transform:perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--s));transform-origin:50% 0;will-change:transform;cursor:zoom-in;touch-action:pan-y}
 .panel .pi{height:100%}
 .panel .pi::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),#ffffff55,transparent 45%);opacity:var(--g);mix-blend-mode:overlay;pointer-events:none}
@@ -85,7 +85,7 @@ footer{padding:36px 28px calc(48px + env(safe-area-inset-bottom,0px));text-align
 #lb img{max-width:100%;max-height:100%;border-radius:16px;box-shadow:0 0 0 2px var(--pink),0 0 40px var(--pink),0 0 90px #27f0ff88}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
 .rv.on{opacity:1;transform:none}
-@media(max-width:560px){nav{padding:12px 18px}nav div{gap:12px}section{padding:60px 20px}.panel{height:72vh}}
+@media(max-width:560px){nav{padding:12px 18px}nav div{gap:12px}section{padding:60px 20px}.panel{height:72svh}}
 html.lock{overflow:hidden}
 #splash{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;background:radial-gradient(60% 50% at 50% 30%,#ff2e9344,transparent),#12091f;transition:opacity .7s,visibility .7s}
 #splash.off{opacity:0;visibility:hidden}
@@ -96,6 +96,8 @@ html.lock{overflow:hidden}
 #mbtn{position:fixed;right:22px;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:65;width:48px;height:48px;border-radius:50%;border:2px solid var(--cyan);background:#170c29;color:#fff;font-size:20px;box-shadow:0 0 18px #27f0ffaa;cursor:pointer;display:none}
 #mbtn.show{display:block}#mbtn.mute{opacity:.55;border-color:var(--pink);box-shadow:0 0 14px var(--pink)}
 .legal{font-size:12px;line-height:1.55;opacity:.9}.legal p{margin:0 0 10px}
+.panel .pi img{transform:scale(1.14);will-change:transform,opacity;backface-visibility:hidden}
+.off,.off::before,.off::after{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -113,7 +115,7 @@ html.lock{overflow:hidden}
   <div class="tag">Неоновая история начинается</div>
   <h1>Юрчик<br>и компания</h1>
   <p class="lead">Большой город. Яркие огни. Свои правила и команда, с которой любая история становится легендой. Добро пожаловать в нашу фанатскую игровую вселенную в духе Vice City.</p>
-  <div class="btns"><a class="btn" href="#world">Листать главы</a><a class="btn ghost" href="#about">О проекте</a></div>
+  <div class="btns"><a class="btn" href="https://t.me/yurchik_i_kompaniya" target="_blank" rel="noopener">✈ Telegram-канал</a><a class="btn ghost" href="#world">Листать главы</a></div>
   <div class="scroll">Листай ниже ↓</div>
 </header>
 
@@ -146,8 +148,8 @@ html.lock{overflow:hidden}
 <section id="final" class="cta rv">
   <div class="fx">
     <h2>Увидимся <em>на улицах</em></h2>
-    <p class="sub" style="margin-inline:auto">Следующая глава уже в пути. Каналы, трейлер и игровые ссылки появятся здесь.</p>
-    <div class="btns"><a class="btn" href="#top">Вернуться наверх ↑</a></div>
+    <p class="sub" style="margin-inline:auto">Следующая глава уже в пути. Заходи в наш Telegram-канал, чтобы не пропустить новости.</p>
+    <div class="btns"><a class="btn" href="https://t.me/yurchik_i_kompaniya" target="_blank" rel="noopener">✈ Мы в Telegram</a><a class="btn ghost" href="#top">Наверх ↑</a></div>
   </div>
 </section>
 
@@ -168,23 +170,27 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 /* scroll engine */
 var panels=[].slice.call(document.querySelectorAll('.panel')),bar=document.getElementById('bar'),banner=document.getElementById('banner'),active=-1,busy=false,lastY=0,lastT=0;
 function clamp(v){return v<0?0:v>1?1:v}
+var tops=[];
+function measure(){tops=panels.map(function(el){return parseFloat(getComputedStyle(el).top)||0})}
 function upd(){
   busy=false;var h=innerHeight,y=scrollY,max=document.documentElement.scrollHeight-h;
+  var bt=banner.getBoundingClientRect().top,rc=panels.map(function(el){return el.getBoundingClientRect().top});
   bar.style.transform='scaleX('+(max>0?y/max:0)+')';
-  banner.style.setProperty('--p',reduce?1:clamp((h-banner.getBoundingClientRect().top)/(h*.75)));
+  banner.style.setProperty('--p',reduce?1:clamp((h-bt)/(h*.75)));
   var cur=-1;
   panels.forEach(function(el,i){
-    var n=panels[i+1],p=0;
-    if(n){var top=parseFloat(getComputedStyle(n).top)||0,t=n.getBoundingClientRect().top;p=clamp((h-t)/(h-top))}
+    var p=i<panels.length-1?clamp((h-rc[i+1])/(h-tops[i+1])):0;
     if(p>.55)cur=i;
-    if(!reduce){el.style.setProperty('--s',(1-.07*p).toFixed(3));el.style.filter='brightness('+(1-.5*p).toFixed(2)+')';
-      var tp=parseFloat(getComputedStyle(el).top)||0,e=clamp((h-el.getBoundingClientRect().top)/(h-tp)),im=el.querySelector('img');
-      im.style.transform='translateY('+((1-e)*-7).toFixed(1)+'%) scale(1.14)';el.style.opacity=(.35+.65*clamp(e*1.5)).toFixed(2)}
-  });
+    if(reduce)return;
+    var e=clamp((h-rc[i])/(h-tops[i])),im=el.firstElementChild.firstElementChild;
+    el.style.setProperty('--s',(1-.07*p).toFixed(3));
+    im.style.opacity=(1-.5*p).toFixed(2);
+    im.style.transform='translate3d(0,'+((1-e)*-7).toFixed(1)+'%,0) scale(1.14)';
+    el.style.opacity=(.35+.65*clamp(e*1.5)).toFixed(2)});
   if(cur!==active){if(active!==-1)tick(14);active=cur}
 }
 function req(){if(!busy){busy=true;requestAnimationFrame(upd)}}
-addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();
+addEventListener('scroll',req,{passive:true});addEventListener('resize',function(){measure();req()});addEventListener('load',function(){measure();req()});measure();upd();
 /* soft ticks while scrolling fast (Android) */
 addEventListener('scroll',function(){var n=Date.now(),dy=Math.abs(scrollY-lastY);if(n-lastT>140&&dy>180&&navigator.vibrate){navigator.vibrate(4);lastT=n;lastY=scrollY}},{passive:true});
 /* tilt + glare */
@@ -214,6 +220,16 @@ document.addEventListener('visibilitychange',function(){if(!ac)return;if(documen
 function enter(snd){document.getElementById('splash').classList.add('off');document.documentElement.classList.remove('lock');tick(18);if(snd)startMusic();else{btn.classList.add('show','mute');muted=true;btn.onclick=function(){btn.onclick=null;muted=false;btn.classList.remove('mute');startMusic()}}}
 document.getElementById('enter').addEventListener('click',function(){enter(true)});
 document.getElementById('quiet').addEventListener('click',function(){enter(false)});
+/* reliable smooth anchors (incl. back to top) */
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();
+  var id=a.getAttribute('href').slice(1),y=0;
+  if(id&&id!=='top'){var el=document.getElementById(id);if(!el)return;
+    var nv=document.querySelector('nav'),sf=parseFloat(getComputedStyle(document.documentElement).paddingTop)||0;
+    y=el.getBoundingClientRect().top+scrollY-nv.offsetHeight-sf-4}
+  scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'});tick(10)});
+/* pause off-screen animations */
+if('IntersectionObserver' in window){var io2=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting)})},{rootMargin:'120px'});
+  document.querySelectorAll('.fx,.stats .box,.btn,h2 em,.mq div').forEach(function(o){io2.observe(o)})}
 /* lightbox */
 var lb=document.getElementById('lb'),li=lb.querySelector('img');
 document.addEventListener('click',function(e){var im=e.target.closest('.panel img,.banner img,.panel');
