@@ -24,7 +24,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @keyframes sheen{to{background-position:200% 0}}
 .ring{-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .frame{position:fixed;inset:calc(6px + env(safe-area-inset-top,0px)) 6px calc(6px + env(safe-area-inset-bottom,0px));pointer-events:none;z-index:50;border-radius:18px;padding:2px;background:var(--rb);animation:spin 6s linear infinite}
-.frame.glow{filter:blur(9px);opacity:.85;padding:3px;animation:spin 6s linear infinite,pulse 3s ease-in-out infinite}
+.frame.glow{filter:blur(8px);opacity:.6;padding:2px;animation:spin 6s linear infinite,pulse 3s ease-in-out infinite}
 #bar{position:fixed;left:14px;right:14px;top:calc(env(safe-area-inset-top,0px) + 2px);height:3px;z-index:70;background:linear-gradient(90deg,var(--pink),var(--orange),#ffe14d,#3dff9e,var(--cyan));transform-origin:left;transform:scaleX(0);box-shadow:0 0 12px var(--cyan);border-radius:3px}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 28px;background:#12091fcc;backdrop-filter:blur(12px)}
 nav b{font:800 14px var(--d);letter-spacing:.08em;background:linear-gradient(90deg,var(--pink),var(--orange),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -100,7 +100,7 @@ html.lock{overflow:hidden}
 </style>
 </head>
 <body>
-<div class="frame glow" aria-hidden="true"></div>
+<div class="frame glow ring" aria-hidden="true"></div>
 <div class="frame ring" aria-hidden="true"></div>
 <div id="bar" aria-hidden="true"></div>
 <div id="splash" role="dialog" aria-label="Вход"><span class="age">18+</span><h2>Юрчик <em>и компания</em></h2><small>Неофициальный фанатский проект. Не связан с Rockstar Games, Take-Two Interactive и Sony Interactive Entertainment. Музыка на сайте оригинальная, не из игры.</small><button class="btn" id="enter" type="button">Войти в Vice City со звуком</button><button class="skip" id="quiet" type="button">Войти без звука</button></div>
@@ -177,7 +177,9 @@ function upd(){
     var n=panels[i+1],p=0;
     if(n){var top=parseFloat(getComputedStyle(n).top)||0,t=n.getBoundingClientRect().top;p=clamp((h-t)/(h-top))}
     if(p>.55)cur=i;
-    if(!reduce){el.style.setProperty('--s',(1-.07*p).toFixed(3));el.style.filter='brightness('+(1-.5*p).toFixed(2)+')'}
+    if(!reduce){el.style.setProperty('--s',(1-.07*p).toFixed(3));el.style.filter='brightness('+(1-.5*p).toFixed(2)+')';
+      var tp=parseFloat(getComputedStyle(el).top)||0,e=clamp((h-el.getBoundingClientRect().top)/(h-tp)),im=el.querySelector('img');
+      im.style.transform='translateY('+((1-e)*-7).toFixed(1)+'%) scale(1.14)';el.style.opacity=(.35+.65*clamp(e*1.5)).toFixed(2)}
   });
   if(cur!==active){if(active!==-1)tick(14);active=cur}
 }
@@ -221,3 +223,4 @@ addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('
 })();
 </script>
 </body>
+</html>
