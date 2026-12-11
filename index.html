@@ -9,22 +9,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
 <style>
 @property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
-:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+:root{color-scheme:dark;animation:hue 50s linear infinite;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#12091f;--ink:#fff3fb;--mute:#c9b3e0;--pink:#ff2e93;--orange:#ff9a3c;--cyan:#27f0ff;
 --rb:conic-gradient(from var(--a),#ff2e93,#ff9a3c,#ffe14d,#3dff9e,#27f0ff,#9b5cff,#ff2e93);
 --d:"Unbounded","Arial Black",Impact,sans-serif;--b:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--b);overflow-x:hidden;
-background-image:radial-gradient(60% 40% at 80% 0,#ff2e9333,transparent),radial-gradient(50% 40% at 0 60%,#27f0ff22,transparent)}
+}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+@property --h{syntax:"<number>";initial-value:320;inherits:true}
+@keyframes hue{to{--h:680}}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 40% at 80% 0,hsla(var(--h),100%,60%,.2),transparent),radial-gradient(50% 40% at 0 60%,hsla(calc(var(--h) + 150),100%,60%,.14),transparent)}
 @keyframes spin{to{--a:360deg}}
 @keyframes pulse{50%{opacity:.55}}
 @keyframes slide{to{transform:translateX(-50%)}}
 @keyframes sheen{to{background-position:200% 0}}
 .ring{-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .frame{position:fixed;inset:calc(6px + env(safe-area-inset-top,0px)) 6px calc(6px + env(safe-area-inset-bottom,0px));pointer-events:none;z-index:50;border-radius:18px;padding:2px;background:var(--rb);animation:spin 6s linear infinite}
-.frame.glow{background:none;padding:0;animation:none;-webkit-mask:none;mask:none;box-shadow:0 0 18px #ff2e9377,inset 0 0 22px #27f0ff33}
+.frame.glow{background:none;padding:0;animation:none;-webkit-mask:none;mask:none;box-shadow:0 0 18px hsla(var(--h),100%,60%,.5),inset 0 0 22px hsla(calc(var(--h) + 180),100%,60%,.2)}
 #bar{position:fixed;left:14px;right:14px;top:calc(env(safe-area-inset-top,0px) + 2px);height:3px;z-index:70;background:linear-gradient(90deg,var(--pink),var(--orange),#ffe14d,#3dff9e,var(--cyan));transform-origin:left;transform:scaleX(0);box-shadow:0 0 12px var(--cyan);border-radius:3px}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 28px;background:#12091ff2}
 nav b{font:800 14px var(--d);letter-spacing:.08em;background:linear-gradient(90deg,var(--pink),var(--orange),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -49,7 +52,7 @@ h1{font-weight:800;font-size:clamp(40px,10.5vw,118px);text-transform:uppercase;b
 .scroll{margin-top:40px;font-size:13px;color:var(--mute);animation:pulse 2s infinite}
 /* banner grows like on apple.com */
 .banner{--p:0;max-width:1180px;margin:0 auto;padding:0 20px}
-.fx{position:relative;border-radius:24px;isolation:isolate;box-shadow:0 0 26px #ff2e9340,0 0 60px #27f0ff22}
+.fx{position:relative;border-radius:24px;isolation:isolate;box-shadow:0 0 26px hsla(var(--h),100%,60%,.28),0 0 60px hsla(calc(var(--h) + 150),100%,60%,.14)}
 .fx::before,.fx::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:var(--rb);animation:spin 5s linear infinite;z-index:3;pointer-events:none;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .fx::after{display:none}
 .banner .fx{transform:scale(calc(.82 + .18*var(--p)));opacity:calc(.35 + .65*var(--p));cursor:zoom-in}
